@@ -3,40 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario Multi-Página</title>
+    <title>Formulario Médico - UASD</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 100%); min-height: 100vh; padding: 20px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #db2777 100%); min-height: 100vh; padding: 20px; }
         .container { max-width: 900px; margin: 0 auto; }
-        .card { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 20px; }
-        h1 { text-align: center; color: #1f2937; margin-bottom: 30px; font-size: 28px; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); padding: 30px; margin-bottom: 20px; border-top: 5px solid #7c3aed; }
+        h1 { text-align: center; background: linear-gradient(135deg, #1e40af, #7c3aed, #db2777); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; font-size: 32px; font-weight: bold; }
+        .subtitle { text-align: center; color: #6b7280; margin-bottom: 10px; font-size: 14px; }
+        .author { text-align: center; color: #1e40af; font-weight: bold; margin-bottom: 20px; font-size: 16px; }
         h2 { color: #1f2937; margin-bottom: 20px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
         .progress { display: flex; justify-content: space-between; margin-bottom: 40px; }
         .progress-step { flex: 1; display: flex; flex-direction: column; align-items: center; }
-        .progress-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; background: #d1d5db; color: #6b7280; }
-        .progress-circle.active { background: #2563eb; color: white; }
-        .progress-circle.completed { background: #10b981; color: white; }
+        .progress-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; background: #d1d5db; color: #6b7280; transition: all 0.3s ease; }
+        .progress-circle.active { background: linear-gradient(135deg, #7c3aed, #db2777); color: white; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+        .progress-circle.completed { background: linear-gradient(135deg, #10b981, #059669); color: white; }
         .progress-label { font-size: 11px; margin-top: 5px; text-align: center; }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .form-group { margin-bottom: 15px; }
         .form-group.full { grid-column: 1 / -1; }
         label { display: block; font-weight: 500; color: #374151; margin-bottom: 5px; font-size: 14px; }
         input, textarea, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
-        input:focus, textarea:focus { outline: none; border-color: #2563eb; ring: 2px solid #93c5fd; }
+        input:focus, textarea:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2); }
         .section { display: none; }
         .section.active { display: block; }
-        .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
-        .btn-primary { background: #2563eb; color: white; }
-        .btn-primary:hover { background: #1d4ed8; }
-        .btn-success { background: #10b981; color: white; }
-        .btn-success:hover { background: #059669; }
-        .btn-secondary { background: #6b7280; color: white; }
-        .btn-secondary:hover { background: #4b5563; }
-        .btn-danger { background: #ef4444; color: white; }
-        .btn-danger:hover { background: #dc2626; }
+        .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #7c3aed, #db2777); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); }
+        .btn-secondary { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4); }
         .btn:disabled { background: #d1d5db; cursor: not-allowed; }
         .btn-nav { display: flex; justify-content: space-between; margin-top: 30px; }
-        .detalle-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 15px; margin-bottom: 15px; }
+        .detalle-box { background: linear-gradient(135deg, #eff6ff, #f3e8ff); border: 2px solid #c4b5fd; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
         .detalle-item { background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
         .detalle-item:hover { background: #f9fafb; }
         .detalle-actions { display: flex; gap: 8px; }
@@ -53,6 +55,8 @@
     <div class="container">
         <div class="card">
             <h1>📋 Formulario Médico Multi-Página</h1>
+            <p class="subtitle">Universidad Autónoma de Santo Domingo (UASD)</p>
+            <p class="author">👨‍💻 Arowarlin Suarez</p>
             
             <div class="progress">
                 <div class="progress-step">
@@ -77,7 +81,6 @@
                 </div>
             </div>
 
-            <!-- PÁGINA 1: DATOS PERSONALES -->
             <div id="page1" class="section active">
                 <h2>👤 Datos Personales</h2>
                 <div class="form-grid">
@@ -104,7 +107,6 @@
                 </div>
             </div>
 
-            <!-- PÁGINA 2: FAMILIARES -->
             <div id="page2" class="section">
                 <h2>👨‍👩‍👧‍👦 Familiares</h2>
                 <div class="detalle-box">
@@ -127,7 +129,6 @@
                 <div id="listaFamiliares"></div>
             </div>
 
-            <!-- PÁGINA 3: CONDICIONES PRE-EXISTENTES -->
             <div id="page3" class="section">
                 <h2>❤️ Condiciones Pre-Existentes</h2>
                 <div class="detalle-box">
@@ -148,7 +149,6 @@
                 <div id="listaCondiciones"></div>
             </div>
 
-            <!-- PÁGINA 4: INTERNAMIENTOS -->
             <div id="page4" class="section">
                 <h2>🏥 Internamientos Realizados</h2>
                 <div class="detalle-box">
@@ -164,18 +164,16 @@
                         <label>Diagnóstico *</label>
                         <textarea id="internamientoDiagnostico" rows="2" placeholder="Motivo del internamiento"></textarea>
                     </div>
-                    <button class="btn btn-primary" style="background: #9333ea" onclick="agregarInternamiento()">➕ Agregar Internamiento</button>
+                    <button class="btn btn-primary" style="background: linear-gradient(135deg, #9333ea, #7c3aed)" onclick="agregarInternamiento()">➕ Agregar Internamiento</button>
                 </div>
                 <div id="listaInternamientos"></div>
             </div>
 
-            <!-- PÁGINA 5: RESUMEN -->
             <div id="page5" class="section">
                 <h2>📄 Resumen de Datos</h2>
                 <div id="resumenContenido"></div>
             </div>
 
-            <!-- BOTONES DE NAVEGACIÓN -->
             <div class="btn-nav">
                 <button class="btn btn-secondary" id="btnAnterior" onclick="anteriorPagina()">⬅️ Anterior</button>
                 <button class="btn btn-primary" id="btnSiguiente" onclick="siguientePagina()">Siguiente ➡️</button>
@@ -183,7 +181,6 @@
             </div>
         </div>
 
-        <!-- LISTA DE REGISTROS GUARDADOS -->
         <div class="card" id="registrosGuardados" style="display:none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <h2>📚 Registros Guardados (<span id="cantidadRegistros">0</span>)</h2>
